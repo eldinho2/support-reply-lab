@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A small, read-only support knowledge-base demo using AI Connect.">
+  <title>Support Reply Lab — AI Connect demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header><div class="logo"><span class="mark" aria-hidden="true">↗</span><span>Support Reply Lab</span></div><span class="tag">Independent demo · synthetic docs</span></header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">AI Connect integration / Support workflow</p>
+    <h1>Resolve support requests<br>with documented answers.</h1>
+    <p class="lede">Find a troubleshooting article, inspect the source, then let your own AI account draft a response grounded in the same knowledge base.</p>
+    <div class="chips"><span>Read-only tools</span><span>No provider key on the site</span><span>No customer records</span></div>
+  </section>
+  <section class="workspace" aria-label="Support workspace">
+    <article class="card">
+      <div class="card-head"><div><p class="eyebrow">01 / Knowledge base</p><h2>Find the right guide</h2></div><span class="status">Local search</span></div>
+      <form id="search-form">
+        <label for="query">Search phrase</label>
+        <div class="search-row"><input id="query" maxlength="160" required minlength="2" placeholder="e.g. rate limit 429" autocomplete="off"><button type="submit">Search</button></div>
+      </form>
+      <div id="suggestions"><button class="suggest">wallet connection</button><button class="suggest">rate limit 429</button><button class="suggest">disconnect site</button></div>
+      <p id="search-status" class="muted" role="status">Choose a suggested search or enter a symptom.</p>
+      <div id="results"></div>
+      <div id="article" tabindex="-1" hidden></div>
+    </article>
+    <article class="card ai">
+      <div class="card-head"><div><p class="eyebrow">02 / Draft response</p><h2>AI-assisted reply</h2></div><span class="status live">AI Connect</span></div>
+      <p>Use your own connected AI account. The assistant searches the demo database and cites article IDs. It cannot send messages or change any settings.</p>
+      <p id="ai-status" class="notice" role="status">Live AI is optional. Local search works independently.</p>
+      <button id="enable-ai" type="button">Enable AI Connect ↗</button>
+      <div id="chat-container" hidden>
+        <aiconnect-chat id="chat" variant="inline" heading="Support assistant" intro="Describe the issue" placeholder="What happened?" suggestions='["The AI Wallet connection was declined. What should I try?","My request returned 429. Draft a reply.","How do I revoke a site connection?"]' tool-labels='{"search_support_articles":"Searching demo articles","read_support_article":"Reading support guide"}' free-answers="false" approval="ask"></aiconnect-chat>
+      </div>
+      <aside><strong>Review before use.</strong> Never paste personal details, customer records, passwords or keys. The selected provider receives the question and tool results. This demo performs no account changes.</aside>
+    </article>
+  </section>
+  <section class="flow"><h2>How it works</h2><div><span>Visitor AI</span><b>→</b><span>AI Connect</span><b>→</b><span>Read-only tools</span><b>→</b><span>Documented reply</span></div><p>All articles are synthetic examples for evaluation, not official TensorPass support policy.</p></section>
+  <footer>Independent AI-assisted project · <a href="https://github.com/tensorpass/aiconnect" target="_blank" rel="noopener noreferrer">AI Connect SDK</a> · <a href="https://tensorpass.app/docs" target="_blank" rel="noopener noreferrer">Official docs</a></footer>
+</main>
+<script type="module" src="/app.mjs"></script>
+</body>
+</html>
